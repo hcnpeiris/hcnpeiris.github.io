@@ -5,7 +5,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Angular SSR SSRF Explained (CVE-2025-62427 and CVE-2026-27739) — HCN</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
@@ -319,11 +318,6 @@
             text-transform: uppercase;
         }
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400..800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/css/site.css?v=21" />
-    <link rel="stylesheet" href="/assets/css/article-theme.css?v=21" />
 </head>
 
 <body>
@@ -499,10 +493,6 @@
 <p>An attacker can manipulate these values and change the constructed URL's origin. This allows an attacker to redefine the application's base origin to an arbitrary external domain.</p>
 <p>Similar to the previous vulnerability, when Angular’s <code>HttpClient</code> resolves relative URLs against this modified base origin, it sends the request to an attacker-controlled domain..</p>
         </article>
-        <aside class="article-cta">
-            <p>Worried your app has bugs like this?<span>OSCP-certified review: I find it, and help you fix it.</span></p>
-            <a href="/#contact">Book a free call →</a>
-        </aside>
     </main>
 
     <!-- ── Mobile footer ── -->

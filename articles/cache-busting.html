@@ -5,7 +5,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Using Cache Deception Techniques to Discover Cache Poisoning Vectors — HCN</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
@@ -319,11 +318,6 @@
             text-transform: uppercase;
         }
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400..800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/css/site.css?v=21" />
-    <link rel="stylesheet" href="/assets/css/article-theme.css?v=21" />
 </head>
 
 <body>
@@ -451,10 +445,6 @@ Backend: /about
 <p>In some cache deception cases, such as <code>/contact</code> versus <code>/contact.html</code>, the opportunity may be limited to a single variation. In these scenarios, a low cache duration can be used as an advantage, although it introduces constraints. For instance, if the cache duration is 10 seconds, it is possible to test <code>/contact.php</code> within that time window. After the cache expires, the server processes a new request, and since the primary URL is <code>/contact</code>, testing <code>/contact.php</code> does not impact real users.</p>
 <p>Low cache durations are uncommon. As cache duration increases, testing time also increases. Even when a low cache duration is present, the impact of attacks like denial-of-service is limited because the effect only lasts for a short period. Despite this limitation, such conditions can still be useful for exploiting issues like XSS.</p>
         </article>
-        <aside class="article-cta">
-            <p>Worried your app has bugs like this?<span>OSCP-certified review: I find it, and help you fix it.</span></p>
-            <a href="/#contact">Book a free call →</a>
-        </aside>
     </main>
 
     <!-- ── Mobile footer ── -->

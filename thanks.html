@@ -2,39 +2,50 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Message received — Nipun Peiris</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
-  <meta name="robots" content="noindex" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400..800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/site.css?v=21" />
-  <style>
-    .thanks { min-height: 100vh; display: grid; place-items: center; padding: 48px var(--gutter); text-align: center; }
-    .thanks .mark { width: 64px; height: 64px; border-radius: 4px; background: var(--fix-soft); color: var(--fix); display: inline-grid; place-items: center; margin-bottom: 28px; }
-    .thanks .mark svg { width: 30px; height: 30px; }
-    .thanks h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
-    .thanks p { margin: 16px auto 32px; max-width: 440px; color: var(--ink-2); }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Message Received</title>
+    <link href="./style.css" rel="stylesheet">
 </head>
 
-<body>
-  <main class="thanks">
-    <div>
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="m5 12 5 5L20 7" />
-        </svg></span>
-      <span class="eyebrow" style="display:flex;justify-content:center">status: received</span>
-      <h1 style="margin-top:14px">Message received.</h1>
-      <p>Thanks for reaching out. I'll read it personally and reply <strong>within 24 hours</strong>.</p>
-      <a href="/" class="btn btn-primary">← Back to home</a>
-    </div>
-  </main>
+<body class="bg-white flex flex-col min-h-screen font-sans antialiased">
+
+    <main class="flex-grow flex items-center justify-center px-6">
+        <div class="max-w-md w-full text-center">
+
+            <div class="mb-8 inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#111111]">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="#fb923c" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+            </div>
+
+            <h1 class="text-3xl font-bold text-gray-900 tracking-tight mb-4">
+                Message Received.
+            </h1>
+
+            <p class="text-gray-500 text-[0.95rem] leading-relaxed mb-8">
+                Thank you for reaching out. I've received your details and will personally review your project
+                requirements. Expect a response <span class="font-semibold text-gray-900">within 24 hours</span>.
+            </p>
+
+            <a href="/"
+                class="inline-flex items-center gap-2.5 bg-[#111111] text-orange-400 text-[0.82rem] font-semibold tracking-wide rounded-full px-8 py-3 hover:bg-[#2a2a2a] transition-all duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+                Back to Home
+            </a>
+        </div>
+    </main>
+
+    <footer class="py-10 text-center border-t bg-[#fafafa] border-gray-200">
+        <p class="text-[0.68rem] font-semibold tracking-widest text-gray-400 uppercase">
+            &copy; 2026 HCN Peiris • All Rights Reserved
+        </p>
+    </footer>
+
 </body>
 
 </html>

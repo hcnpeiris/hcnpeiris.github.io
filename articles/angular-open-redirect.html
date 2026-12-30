@@ -5,7 +5,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Angular SSR Open Redirect (CVE-2026-27738 and CVE-2026-33397) — HCN</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
@@ -319,11 +318,6 @@
             text-transform: uppercase;
         }
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400..800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/css/site.css?v=21" />
-    <link rel="stylesheet" href="/assets/css/article-theme.css?v=21" />
 </head>
 
 <body>
@@ -510,10 +504,6 @@
 <p>After normalization, a leading <code>/</code> is added. This means only <code>\evil.com</code> is needed as the value, and it is not caught by the regex.</p>
 <p>As a result, using a value like <code>\evil.com</code>, an attacker can trigger an open redirect again.</p>
         </article>
-        <aside class="article-cta">
-            <p>Worried your app has bugs like this?<span>OSCP-certified review: I find it, and help you fix it.</span></p>
-            <a href="/#contact">Book a free call →</a>
-        </aside>
     </main>
 
     <!-- ── Mobile footer ── -->
