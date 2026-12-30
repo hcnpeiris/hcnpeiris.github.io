@@ -1,805 +1,521 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HCN — Nipun Peiris</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      background: #fafafa;
-    }
-
-    /* Sidebar grain overlay */
-    .sidebar-grain::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .sidebar-grain>* {
-      position: relative;
-      z-index: 1;
-    }
-
-    .name-display {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    input:focus,
-    textarea:focus {
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
-      border-color: #f97316 !important;
-    }
-
-    input,
-    textarea {
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-submit {
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .btn-submit:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-submit:active {
-      transform: translateY(0);
-    }
-
-    .company-name {
-      transition: color 0.2s ease;
-      cursor: pointer;
-    }
-
-    .company-name:hover {
-      color: #111111;
-    }
-
-    .social-icon {
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .social-icon:hover {
-      transform: translateY(-2px);
-    }
-
-    .role-tag {
-      display: inline-block;
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #9ca3af;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 999px;
-      padding: 3px 10px;
-      margin-bottom: 14px;
-    }
-
-    /* Animation initial states — hidden before GSAP runs */
-    .anim-item {
-      opacity: 0;
-    }
-  </style>
+  <title>Nipun Peiris | Cybersecurity for businesses and individuals</title>
+  <meta name="description"
+    content="OSCP-certified security researcher. Penetration testing, hacked account and website recovery, rapid vulnerability patching, and Sri Lanka PDPA website readiness." />
+  <meta name="theme-color" content="#141517" />
+  <meta property="og:title" content="Keep your business safe from hackers | Nipun Peiris" />
+  <meta property="og:description"
+    content="OSCP-certified security researcher. Pentests, hacked account and website recovery, rapid patching, and Sri Lanka PDPA readiness." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hcnpeiris.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@hcnpeiris" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400..800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css?v=21" />
+  <script>
+    document.documentElement.classList.remove('no-js');
+  </script>
 </head>
 
 <body>
 
-  <!-- ===================== DESKTOP (md+) ===================== -->
-  <div class="hidden md:block">
+  <div class="announce" role="region" aria-label="Announcement">
+    <div class="wrap"><strong>Sri Lanka's PDPA obligations apply from 1 January 2027.</strong>
+      <a href="#lk">Check your website</a></div>
+  </div>
 
-    <!-- ── Sidebar (fixed — stays in view through the whole page) ── -->
-    <aside class="fixed top-0 left-0 h-screen w-1/3 bg-[#111111] sidebar-grain z-10">
-      <div class="h-full overflow-y-auto flex flex-col justify-between items-end px-12 py-14">
+  <!-- ============================== NAV ============================== -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="logo" aria-label="Nipun Peiris — home">
+        <span class="logo-mark">HCN<b>.</b></span>
+        <span>Nipun Peiris</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">Pentest</a></li>
+        <li><a href="#recovery">Hack recovery</a></li>
+        <li><a href="#alerts">Server support</a></li>
+        <li><a href="#lk">PDPA</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="#story">About</a></li>
+        <li><a href="#writing">Writing</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary">Book a call</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"
+          aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <!-- Identity block -->
-        <div class="w-full max-w-[17rem] text-right">
-          <div class="role-tag anim-item" id="d-tag">Security · Dev</div>
-          <h1 class="name-display text-[2.75rem] leading-tight text-white tracking-tight mb-2 anim-item" id="d-name">
-            Nipun<br />Peiris
-          </h1>
-          <p class="text-[0.8rem] font-medium text-gray-300 tracking-wide uppercase mb-3 anim-item" id="d-role">
-            Security Researcher &amp; Web Developer
-          </p>
-          <div class="w-8 h-px bg-orange-500 ml-auto mb-4 anim-item" id="d-rule"></div>
-          <a href="#d-articles"
-            class="inline-flex items-center gap-2 mr-2 bg-orange-500 rounded-full px-4 py-1.5 font-semibold text-[0.78rem] text-orange-50 tracking-wide hover:bg-orange-50 hover:text-orange-500 transition-colors duration-200 anim-item"
-            id="d-blog">
-            Resume
-            <!-- <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-            </svg> -->
-          </a>
-          <a href="#d-articles"
-            class="inline-flex items-center gap-2 bg-white rounded-full px-4 py-1.5 font-semibold text-[0.78rem] text-orange-500 tracking-wide hover:bg-orange-500 hover:text-orange-50 transition-colors duration-200 anim-item"
-            id="d-blog">
-            Read Blog
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-            </svg>
-          </a>
-          <p class="text-[0.78rem] mt-8 font-light text-gray-400 leading-5 mb-8 anim-item" id="d-bio">
-            Building reliable, secure, and modern web experiences — from architecture to deployment.
-          </p>
+  <main id="top">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Cybersecurity for businesses and individuals</span>
+          <p class="hero-role">By Nipun Peiris <strong>OSCP-certified</strong></p>
+          <h1>Keep your business safe from hackers<span class="stop">.</span></h1>
+          <p class="hero-lede">Protect your money, your customers' data and your reputation. I find the weak spots,
+            explain them in plain language and help you fix them.</p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Book a free 20-min call
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12h16M14 6l6 6-6 6" />
+              </svg></a>
+            <a href="#how" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M10 8.2v7.6l6-3.8z" fill="currentColor" stroke="none" />
+              </svg>See how I work</a>
+          </div>
+          <p class="hero-note">You'll know the price before any work starts.</p>
+        </div>
+        <div class="hero-img"><img src="/assets/img/open-lock.webp" width="1000" height="1071" fetchpriority="high"
+            alt="A silver padlock standing open, with a red keyhole" /></div>
+      </div>
+    </section>
+
+    <div class="proof">
+      <div class="wrap">
+        <b>OSCP / OSCP+</b>
+        <span class="lbl">Bugcrowd Hall of Fame:</span>
+        <a href="https://bugcrowd.com/engagements/hsbc-vdp-pro/hall_of_fames" target="_blank" rel="noopener">HSBC</a>
+        <a href="https://bugcrowd.com/engagements/unilever-vdp/hall_of_fames" target="_blank"
+          rel="noopener">Unilever</a>
+        <a href="https://bugcrowd.com/engagements/immutable/hall_of_fames" target="_blank"
+          rel="noopener">Immutable</a>
+      </div>
+    </div>
+
+    <!-- ============================== SERVICES ============================== -->
+    <section class="section alt" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Find it. Fix it. Prove it's fixed<span class="stop">.</span></h2>
+        </div>
+        <div class="services">
+          <article class="svc svc-wide reveal">
+            <div class="svc-img"><img src="/assets/img/threat-radar.webp" width="1200" height="720" loading="lazy"
+                alt="A dark radar with one red signal among white ones" /></div>
+            <div>
+              <span class="free">Free</span>
+              <h3>Threat Intelligence</h3>
+              <p>The threats that affect Sri Lankan companies and people, sent through my free LinkedIn newsletter.</p>
+              <a class="svc-link" href="https://www.linkedin.com/in/hcnpeiris" target="_blank" rel="noopener">Get it free on LinkedIn
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+            </div>
+          </article>
+          <article class="svc reveal">
+            <div class="svc-img"><img src="/assets/img/code-magnifier.webp" width="1100" height="968" loading="lazy"
+                alt="A magnifying glass over lines of code, with one line showing red" /></div>
+            <div>
+              <h3>Web &amp; API Pentest</h3>
+              <p>AI-assisted and manual testing, OSCP-backed, with a clear report for SOC 2, ISO 27001 or enterprise customers.</p>
+              <div class="svc-links">
+                <a class="svc-link" href="#contact" data-intent="pentest">Get a quote
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+                <a class="svc-more" href="#how">How it works</a>
+              </div>
+            </div>
+          </article>
+          <article class="svc reveal">
+            <div class="svc-img"><img src="/assets/img/lock-row.webp" width="1100" height="968" loading="lazy"
+                alt="Rows of closed black padlocks with one red padlock standing open" /></div>
+            <div>
+              <h3>Hacked Account &amp; Website Recovery</h3>
+              <p>Locked out of your account, or your website was hacked? I help you get it back and secure it.</p>
+              <div class="svc-links">
+                <a class="svc-link" href="#contact" data-intent="recover">Get help now
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+                <a class="svc-more" href="#recovery">How it works</a>
+              </div>
+            </div>
+          </article>
+          <article class="svc reveal">
+            <div class="svc-img"><img src="/assets/img/server-rack.webp" width="1100" height="968" loading="lazy"
+                alt="A rack of black servers with one red drive" /></div>
+            <div>
+              <h3>Server Support &amp; Rapid Patch</h3>
+              <p>Your Linux servers kept updated, hardened and backed up. When a critical bug goes public, I patch it within 72 hours.</p>
+              <div class="svc-links">
+                <a class="svc-link" href="#contact" data-intent="patch">Get covered
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+                <a class="svc-more" href="#alerts">How it works</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== HOW I WORK (sample engagement) ============================== -->
+    <section class="section lab" id="how">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Web &amp; API Pentest: how I work</span>
+          <h2>Real findings, not scanner noise<span class="stop">.</span></h2>
+          <p>Your pentest from scope to retest. The finding shown is a made-up sample.</p>
         </div>
 
-        <!-- Footer -->
-        <footer class="w-full max-w-[17rem] text-right anim-item" id="d-footer">
-          <div class="flex justify-end gap-4 mb-4">
-            <a href="https://twitter.com" target="_blank" class="social-icon text-gray-400 hover:text-sky-400">
-              <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9.09 9.09 0 0 1-2.88 1.1A4.52 4.52 0 0 0 16.11 0a4.52 4.52 0 0 0-4.51 4.51c0 .35.04.7.11 1.03A12.86 12.86 0 0 1 1.64.9a4.48 4.48 0 0 0-.61 2.27 4.52 4.52 0 0 0 2.01 3.76A4.48 4.48 0 0 1 .88 6v.05A4.52 4.52 0 0 0 4.5 10.5a4.56 4.56 0 0 1-2.04.08 4.52 4.52 0 0 0 4.22 3.14A9.06 9.06 0 0 1 0 19.54a12.79 12.79 0 0 0 6.92 2.03c8.3 0 12.84-6.87 12.84-12.83 0-.2 0-.39-.01-.58A9.22 9.22 0 0 0 23 3z" />
-              </svg>
-            </a>
-            <a href="https://github.com" target="_blank" class="social-icon text-gray-400 hover:text-white">
-              <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-                <path fill-rule="evenodd"
-                  d="M12 .297a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.17c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.34-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.55 2.55 0 0 0 3.49 1 2.54 2.54 0 0 1 .76-1.6c-2.67-.3-5.48-1.33-5.48-5.93a4.66 4.66 0 0 1 1.24-3.23 4.35 4.35 0 0 1 .12-3.18s1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23a4.35 4.35 0 0 1 .12 3.18 4.66 4.66 0 0 1 1.24 3.23c0 4.61-2.82 5.63-5.5 5.92a2.85 2.85 0 0 1 .82 2.2v3.27c0 .32.22.7.83.58A12 12 0 0 0 12 .297z"
-                  clip-rule="evenodd" />
-              </svg>
-            </a>
-            <a href="mailto:hcnpeiris@gmail.com" class="social-icon text-gray-400 hover:text-orange-400">
-              <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 2v.01L12 11 4 6.01V6h16ZM4 18V8l8 5 8-5v10H4Z" />
-              </svg>
-            </a>
+        <div class="work">
+          <div class="reveal">
+            <ol class="work-steps">
+            <li><span class="n">01</span>
+              <h3>Agree the scope</h3>
+              <p>What's in, what's off limits and when to test. Fixed price and written permission first.</p>
+            </li>
+            <li><span class="n">02</span>
+              <h3>Test with AI and by hand</h3>
+              <p>AI helps me cover more ground, and I test by hand too. I verify every finding myself before you see it.</p>
+            </li>
+            <li><span class="n">03</span>
+              <h3>Report what matters</h3>
+              <p>Severity, steps to reproduce, business impact and a fix for every finding.</p>
+            </li>
+            <li><span class="n">04</span>
+              <h3>Fix and retest</h3>
+              <p>I help your team fix it in the code, then test again and record that it's closed.</p>
+            </li>
+          </ol>
+            <a href="#contact" class="btn btn-primary" data-intent="pentest">Get a pentest quote</a>
           </div>
-          <p class="text-[0.7rem] text-gray-400">© 2026 HCN Peiris</p>
-        </footer>
 
+          <div class="finding reveal">
+            <div class="finding-bar"><span>Sample finding</span><span class="pill red">Critical 9.8</span></div>
+            <h3>Anyone can take over the admin account</h3>
+            <dl>
+              <div><dt>Cause</dt><dd>Password reset code shown in the reply (CWE-640)</dd></div>
+              <div><dt>Impact</dt><dd>All customer data copied, payments sent to the attacker's bank account, and you locked
+                  out of your own system</dd></div>
+            </dl>
+            <div class="term"><span class="m"># no login needed</span>
+<span class="p">POST</span> /api/admin/<span class="r">reset-password</span>
+<span class="r">← 200 OK {"code": "482913"}</span>
+<span class="m"># retest after the fix</span>
+<span class="p">← 200 OK, no code in reply</span></div>
+          </div>
+        </div>
       </div>
-    </aside>
+    </section>
 
-    <!-- ── Main content (offset to clear the fixed sidebar, scrolls independently) ── -->
-    <div class="ml-[33.3333%] bg-[#fafafa] flex flex-col min-h-screen">
+    <!-- ============================== HACKED ACCOUNT & WEBSITE RECOVERY ============================== -->
+    <section class="section alt" id="recovery">
+      <div class="wrap clock">
+        <div class="reveal">
+          <span class="eyebrow">Hacked Account &amp; Website Recovery</span>
+          <h2 class="h2">Hacked? Every hour makes it worse<span class="stop">.</span></h2>
+          <p class="lead">Attackers change your recovery details, ask your customers for money and leave themselves a way
+            back in. I help you:</p>
+          <div class="stats">
+            <div class="stat"><b>Get back in</b><span>through the platform's official recovery process, or your hosting
+                and domain provider</span></div>
+            <div class="stat"><b>Clean up</b><span>malware, hidden admin users and anything else they left
+                behind</span></div>
+            <div class="stat"><b>Lock it down</b><span>by closing the way they got in, so it's harder to happen
+                again</span></div>
+          </div>
+          <p class="note">You'll need to show the account or website is yours. Some accounts can't be recovered, because
+            the platform makes the final decision.</p>
+          <a href="#contact" class="btn btn-primary" data-intent="recover" style="margin-top:20px">Get help now</a>
+        </div>
 
-      <!-- Contact form area -->
-      <div class="flex-1 px-16 pt-16 pb-12">
-        <p class="text-[0.7rem] font-semibold tracking-[0.15em] uppercase text-orange-500 mb-3 anim-item"
-          id="d-eyebrow">Get in touch</p>
-        <h2 class="name-display text-5xl text-[#111111] tracking-tight leading-tight mb-2 anim-item" id="d-heading">
-          Contact Now
-        </h2>
-        <p class="text-[0.85rem] font-light text-gray-500 mb-10 max-w-xs anim-item" id="d-subheading">
-          Let’s build something secure together. Use the form below to reach out.
-        </p>
+        <div class="first reveal">
+          <h3>Just been hacked? Do this first</h3>
+          <ol>
+            <li><strong>Secure your email.</strong> From a device you trust, change the password, sign out everywhere
+              and turn on two-step login.</li>
+            <li><strong>Call your bank</strong> if any money or card details are involved.</li>
+            <li><strong>Warn people.</strong> Tell customers and contacts not to send money or open links from
+              you.</li>
+            <li><strong>Keep the evidence.</strong> Save screenshots, emails and logs. Don't wipe the website yet.</li>
+            <li><strong>Don't pay</strong> the attacker, or anyone who guarantees they can get it back.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
 
-        <form action="#" method="POST" class="max-w-lg">
-          <div class="grid grid-cols-2 gap-x-5 gap-y-5" id="d-fields">
-            <div class="flex flex-col gap-1.5 anim-field">
-              <label for="first-name-d" class="text-[0.72rem] font-semibold tracking-wide text-gray-500 uppercase">First
-                name</label>
-              <input id="first-name-d" type="text" name="first-name" autocomplete="given-name"
-                class="w-full rounded-xl bg-white border border-gray-200 px-4 py-2.5 text-[0.88rem] text-gray-900 placeholder:text-gray-400"
-                placeholder="John" />
+    <!-- ============================== PATCH ALERTS ============================== -->
+    <section class="section" id="alerts">
+      <div class="wrap clock">
+        <div class="reveal">
+          <span class="eyebrow">Server Support &amp; Rapid Patch</span>
+          <h2 class="h2">Attackers move in days. Most teams patch monthly<span class="stop">.</span></h2>
+          <p class="lead">I look after your Linux servers day to day, and move fast when a critical bug goes public.</p>
+          <div class="stats">
+            <div class="stat"><b class="t-break">~5 days</b><span>median time for a new bug to be confirmed as
+                exploited</span></div>
+            <div class="stat"><b>3 days</b><span>CISA's deadline to fix actively exploited bugs</span></div>
+            <div class="stat"><b class="t-fix">≤ 72 hours</b><span>my patch time for support clients</span></div>
+          </div>
+          <p class="note">Sources: Rapid7 2026 Global Threat Landscape, CISA BOD 26-04.</p>
+          <a href="#contact" class="btn btn-primary" data-intent="patch" style="margin-top:24px">Get covered</a>
+        </div>
+
+        <div class="feed reveal" aria-live="polite">
+          <div class="feed-head">
+            <span class="live"><span class="dot"></span>PATCH ALERTS</span>
+            <span class="meta" id="feedMeta">loading…</span>
+          </div>
+          <ul id="feedList">
+            <li><span class="sum">Loading the latest actively exploited vulnerabilities…</span></li>
+          </ul>
+          <div class="feed-foot">
+            <span>Exploited in the wild · from CISA, updated daily</span>
+            <a href="https://x.com/hcnpeiris" target="_blank" rel="noopener">Follow →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SRI LANKA ============================== -->
+    <section class="section lk" id="lk">
+      <div class="wrap">
+        <div class="lk-head">
+          <div class="section-head reveal">
+            <span class="eyebrow">For Sri Lanka</span>
+            <h2>
+              Is your business ready for the data protection law?
+            </h2>
+          </div>
+        </div>
+
+        <div class="lk-grid">
+          <div class="countdown reveal">
+            <span class="lbl" id="cdLabel">
+              PDPA obligations take effect in
+            </span>
+            <div class="cd-num" id="countdown">
+              <div><b data-cd="d">--</b>days</div>
+              <div><b data-cd="h">--</b>hours</div>
+              <div><b data-cd="m">--</b>mins</div>
             </div>
-            <div class="flex flex-col gap-1.5 anim-field">
-              <label for="last-name-d" class="text-[0.72rem] font-semibold tracking-wide text-gray-500 uppercase">Last
-                name</label>
-              <input id="last-name-d" type="text" name="last-name" autocomplete="family-name"
-                class="w-full rounded-xl bg-white border border-gray-200 px-4 py-2.5 text-[0.88rem] text-gray-900 placeholder:text-gray-400"
-                placeholder="Doe" />
-            </div>
-            <div class="flex flex-col gap-1.5 anim-field">
-              <label for="company-d"
-                class="text-[0.72rem] font-semibold tracking-wide text-gray-500 uppercase">Company</label>
-              <input id="company-d" type="text" name="company" autocomplete="organization"
-                class="w-full rounded-xl bg-white border border-gray-200 px-4 py-2.5 text-[0.88rem] text-gray-900 placeholder:text-gray-400"
-                placeholder="Example Inc." />
-            </div>
-            <div class="flex flex-col gap-1.5 anim-field">
-              <label for="email-d"
-                class="text-[0.72rem] font-semibold tracking-wide text-gray-500 uppercase">Email</label>
-              <input id="email-d" type="email" name="email" autocomplete="email"
-                class="w-full rounded-xl bg-white border border-gray-200 px-4 py-2.5 text-[0.88rem] text-gray-900 placeholder:text-gray-400"
-                placeholder="you@example.com" />
-            </div>
-            <div class="col-span-2 flex flex-col gap-1.5 anim-field">
-              <label for="message-d"
-                class="text-[0.72rem] font-semibold tracking-wide text-gray-500 uppercase">Message</label>
-              <textarea id="message-d" name="message" rows="4"
-                class="w-full rounded-xl bg-white border border-gray-200 px-4 py-2.5 text-[0.88rem] text-gray-900 placeholder:text-gray-400 resize-none"
-                placeholder="Tell me about your project…"></textarea>
-            </div>
+            <small>
+              From 1 January 2027 (Gazette No. 2498/16). Not legal advice.
+            </small>
           </div>
 
-          <div class="mt-7 anim-field">
-            <button type="submit"
-              class="btn-submit inline-flex items-center gap-2.5 bg-[#111111] text-orange-400 text-[0.82rem] font-semibold tracking-wide rounded-full px-6 py-2.5 hover:bg-[#2a2a2a]">
-              Send Message
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                stroke="currentColor" class="w-4 h-4">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-              </svg>
-            </button>
+          <div class="lk-cards">
+            <article class="lk-card reveal">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg></div>
+              <div>
+                <h3>Website security + PDPA check</h3>
+                <p>I test your website and server, then explain the fixes in simple English or
+                    Sinhala.</p>
+                <a href="#contact" data-intent="lk">Book a check →</a>
+              </div>
+            </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CLIENTS / TESTIMONIALS ==============================
+         Replace each [placeholder] with the real client's words, name, role and company.
+         Get each client's permission before publishing their name. -->
+    <section class="section" id="clients">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Client feedback</span>
+          <h2>Don't take my word for it<span class="stop">.</span></h2>
+        </div>
+
+        <div class="testimonials">
+          <figure class="tcard featured reveal">
+            <span class="tcard-tag t-break">Penetration test</span>
+            <blockquote>“[Client 1 quote — what was found, how it was explained, and what changed afterwards.]”
+            </blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+                </svg></span>
+              <span><strong>[Client name]</strong><small>[Role], [Company]</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="tcard reveal">
+            <span class="tcard-tag">AI-built app review</span>
+            <blockquote>“[Client 2 quote.]”</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+                </svg></span>
+              <span><strong>[Client name]</strong><small>[Role], [Company]</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="tcard reveal">
+            <span class="tcard-tag">Web development &amp; security</span>
+            <blockquote>“[Client 3 quote.]”</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+                </svg></span>
+              <span><strong>[Client name]</strong><small>[Role], [Company]</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== STORY ============================== -->
+    <section class="section story-dark" id="story">
+      <div class="wrap story-grid">
+        <div class="reveal">
+          <span class="eyebrow">About</span>
+          <p class="story-quote">I learned how hackers break in, so I can help you keep them out<span class="stop">.</span></p>
+          <div class="story-copy">
+            <p>I started as a freelance web developer and wanted to understand how websites get hacked. That curiosity
+              took me through Hack The Box, Bugcrowd and, in 2026, the OSCP. Today I find security bugs and help fix
+              them in the code.</p>
+          </div>
+        </div>
+
+        <ol class="track reveal" aria-label="Track record by year">
+          <li class="now"><b>2026</b>
+            <div><h3>OSCP-certified</h3><p>Hands-on penetration testing certification.</p></div></li>
+          <li><b>2025</b>
+            <div><h3>Hall of Fame: Unilever and HSBC</h3><p>As an independent security researcher.</p></div></li>
+          <li><b>2024</b>
+            <div><h3>Top 1% on Hack The Box</h3><p>Hands-on hacking practice.</p></div></li>
+          <li><b>2023</b>
+            <div><h3>Web developer</h3><p>Learned how websites are built.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== WRITING ============================== -->
+    <section class="section" id="writing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Writing</span>
+          <h2>Notes on how things break<span class="stop">.</span></h2>
+        </div>
+        <ul class="posts reveal">
+          <li><a href="/articles/cache-busting.html"><span class="pdate">Jul 2026</span><span class="ptitle">Using Cache
+                Deception Techniques to Discover Cache Poisoning Vectors</span><span class="pkind">Research</span></a>
+          </li>
+          <li><a href="/articles/angular-ssrf.html"><span class="pdate">Jul 2026</span><span class="ptitle">Angular SSR
+                SSRF Explained (CVE-2025-62427 and CVE-2026-27739)</span><span class="pkind">CVE explainer</span></a>
+          </li>
+          <li><a href="/articles/home-lab.html"><span class="pdate">Jun 2026</span><span class="ptitle">Practical Homelab
+                for Web Security Research</span><span class="pkind">Lab</span></a></li>
+          <li><a href="/articles/angular-open-redirect.html"><span class="pdate">May 2026</span><span
+                class="ptitle">Angular SSR Open Redirect (CVE-2026-27738 and CVE-2026-33397)</span><span
+                class="pkind">CVE explainer</span></a></li>
+          <li><a href="/articles/lovable-pentest.html"><span class="pdate">Apr 2026</span><span class="ptitle">From BOLA
+                to Account Takeover via XSS Using the javascript: Pseudo-Protocol</span><span class="pkind">Field
+                report</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="section alt" id="contact">
+      <div class="wrap contact">
+        <div class="aside reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's find it before they do<span class="stop">.</span></h2>
+          <p>Free 20-minute call. Fixed scope and price before any work. Testing only with written permission. English
+            or Sinhala.</p>
+        </div>
+
+        <form class="card reveal" action="https://formspree.io/f/xeerponl" method="POST" id="contactForm">
+          <span class="flabel">What do you need?</span>
+          <div class="intents" role="group" aria-label="What do you need?">
+            <button type="button" class="intent" data-v="pentest" aria-pressed="false">Pentest</button>
+            <button type="button" class="intent" data-v="recover" aria-pressed="false">Hacked account / website</button>
+            <button type="button" class="intent" data-v="patch" aria-pressed="false">Server support / urgent patch</button>
+            <button type="button" class="intent" data-v="lk" aria-pressed="false">PDPA / website check</button>
+            <button type="button" class="intent" data-v="intel" aria-pressed="false">Threat intelligence (free)</button>
+          </div>
+          <input type="hidden" name="intent" id="intentInput" value="" />
+          <input type="hidden" name="_subject" id="subjectInput" value="New enquiry from hcnpeiris.github.io" />
+          <div class="fgrid">
+            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name"
+                required placeholder="Your name" /></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email"
+                autocomplete="email" required placeholder="you@company.com" /></div>
+            <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required
+                placeholder="Tell me about your app or the problem…"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg></button>
         </form>
       </div>
+    </section>
+  </main>
 
-      <!-- Security Contributions strip -->
-      <div class="border-t border-gray-100 bg-white px-16 py-10 anim-item" id="d-contrib">
-        <p class="text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-orange-500 mb-5">Security Contributions
-        </p>
-        <div class="flex items-center gap-10">
-          <a href="https://bugcrowd.com/engagements/hsbc-vdp-pro/hall_of_fames"
-            class="company-name text-2xl font-semibold text-gray-500 hover:text-gray-900">HSBC</a>
-          <span class="text-gray-300 font-light text-lg">|</span>
-          <a href="https://bugcrowd.com/engagements/unilever-vdp/hall_of_fames"
-            class="company-name text-2xl font-semibold text-gray-500 hover:text-gray-900">Unilever</a>
-          <span class="text-gray-300 font-light text-lg">|</span>
-          <a href="https://bugcrowd.com/engagements/immutable/hall_of_fames"
-            class="company-name text-2xl font-semibold text-gray-500 hover:text-gray-900">Immutable</a>
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="sign">Stay safe from <span>hackers.</span></div>
+          <p class="tagline">Nipun Peiris · OSCP-certified · Cybersecurity for businesses and individuals</p>
         </div>
-        <p class="text-[0.7rem] text-gray-500 mt-4 font-light">
-          Hall of Fame listings with the name <span class="font-semibold text-gray-600">hcnpeiris</span> · Click a name
-          to view
-          the Hall of Fame page.
-        </p>
-      </div>
-
-      <!-- Articles preview -->
-      <div class="border-t border-gray-100 bg-[#fafafa] px-16 py-16 anim-item" id="d-articles">
-        <p class="text-[0.7rem] font-semibold tracking-[0.15em] uppercase text-orange-500 mb-3">Writing</p>
-        <h2 class="name-display text-4xl text-[#111111] tracking-tight leading-tight mb-2">Latest articles</h2>
-        <p class="text-[0.85rem] font-light text-gray-500 mb-10 max-w-sm">Notes on security research, web
-          architecture, and things I learn while building.</p>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-          <article data-article-id="angular-open-redirect"
-            class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-            <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-              <img src="/img/angular-open-redirect.png" alt="Article preview"
-                class="w-full h-full object-cover block" />
-            </div>
-            <div class="p-5 pb-6 flex flex-col flex-1">
-              <div
-                class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-                <span>May 28, 2026</span>
-                <span class="text-gray-300">&middot;</span>
-                <span>4 min read</span>
-              </div>
-              <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-                Angular SSR Open Redirect (CVE-2026-27738 and CVE-2026-33397)
-              </h3>
-              <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-                How X-Forwarded-Prefix and protocol-relative URLs enable CVE-2026-27738 and CVE-2026-33397 bugs.
-              </p>
-              <a href="/articles/angular-open-redirect.html"
-                class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-                Read article
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-          <article data-article-id="cache-busting"
-            class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-            <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-              <img src="/img/cache-busting.png" alt="Article preview" class="w-full h-full object-cover block" />
-            </div>
-            <div class="p-5 pb-6 flex flex-col flex-1">
-              <div
-                class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-                <span>July 23, 2026</span>
-                <span class="text-gray-300">&middot;</span>
-                <span>3 min read</span>
-              </div>
-              <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-                Using Cache Deception Techniques to Discover Cache Poisoning Vectors
-              </h3>
-              <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-                Using URL encoding variations and parser differentials as a cache-busting technique to hunt poisoning
-                bugs.
-              </p>
-              <a href="/articles/cache-busting.html"
-                class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-                Read article
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article data-article-id="angular-ssrf"
-            class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-            <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-              <img src="/img/angular-ssrf.png" alt="Article preview" class="w-full h-full object-cover block" />
-            </div>
-            <div class="p-5 pb-6 flex flex-col flex-1">
-              <div
-                class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-                <span>July 23, 2026</span>
-                <span class="text-gray-300">&middot;</span>
-                <span>4 min read</span>
-              </div>
-              <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-                Angular SSR SSRF Explained (CVE-2025-62427 and CVE-2026-27739)
-              </h3>
-              <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-                Explains two Angular SSR SSRF CVEs (2025-62427, 2026-27739): how malformed Host/URL inputs let attackers
-                hijack the request origin.
-              </p>
-              <a href="/articles/angular-ssrf.html"
-                class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-                Read article
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-          <article data-article-id="home-lab"
-            class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-            <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-              <img src="/img/home-lab.png" alt="Article preview" class="w-full h-full object-cover block" />
-            </div>
-            <div class="p-5 pb-6 flex flex-col flex-1">
-              <div
-                class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-                <span>June 26, 2026</span>
-                <span class="text-gray-300">&middot;</span>
-                <span>4 min read</span>
-              </div>
-              <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-                Practical Homelab for Web Security Research
-              </h3>
-              <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-                Build a Raspberry Pi homelab to safely recreate web app stacks, test vulnerabilities, and hunt bugs.
-              </p>
-              <a href="/articles/home-lab.html"
-                class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-                Read article
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-          <article data-article-id="lovable-pentest"
-            class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-            <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-              <img src="/img/lovable-pentest.png" alt="Article preview" class="w-full h-full object-cover block" />
-            </div>
-            <div class="p-5 pb-6 flex flex-col flex-1">
-              <div
-                class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-                <span>April 13, 2026</span>
-                <span class="text-gray-300">&middot;</span>
-                <span>4 min read</span>
-              </div>
-              <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-                From BOLA to Account Takeover via XSS Using the javascript: Pseudo-Protocol
-              </h3>
-              <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-                BOLA plus javascript: URI injection let attackers steal JWTs and hijack any user or admin account.
-              </p>
-              <a href="/articles/lovable-pentest.html"
-                class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-                Read article
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
-              </a>
-            </div>
-          </article>
-          <!-- DESKTOP_ARTICLES_PLACEHOLDER -->
+        <div class="socials">
+          <a href="https://x.com/hcnpeiris" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg
+              viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.3 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9zm-1.1 18h1.7L8.3 3.9H6.5z" />
+            </svg></a>
+          <a href="https://github.com/hcnpeiris" target="_blank" rel="noopener" aria-label="GitHub"><svg
+              viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6a3.2 3.2 0 0 0-1.4-1.8c-1.1-.7.1-.7.1-.7a2.5 2.5 0 0 1 1.8 1.2 2.6 2.6 0 0 0 3.5 1 2.5 2.5 0 0 1 .8-1.6c-2.7-.3-5.5-1.3-5.5-5.9a4.7 4.7 0 0 1 1.2-3.2 4.3 4.3 0 0 1 .1-3.2s1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2a4.3 4.3 0 0 1 .1 3.2 4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.6-5.5 5.9a2.9 2.9 0 0 1 .8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z" />
+            </svg></a>
+          <a href="https://www.linkedin.com/in/hcnpeiris" target="_blank" rel="noopener" aria-label="LinkedIn"><svg
+              viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M5.3 7.6A2.3 2.3 0 1 0 5.3 3a2.3 2.3 0 0 0 0 4.6zM3.3 9.3h4V21h-4zM9.7 9.3h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.9 0 4.7 2.5 4.7 5.8V21h-4v-5.5c0-1.4 0-3-1.9-3s-2.300 1.400-2.300 2.900V21h-4z" />
+            </svg></a>
+          <a href="mailto:hcnpeiris@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg></a>
         </div>
       </div>
-
+      <div class="footer-bottom">
+        <span>© 2026 HCN Peiris. All testing is performed only with written authorisation.</span>
+        <span>Patch Alerts data: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            target="_blank" rel="noopener">CISA KEV</a></span>
+      </div>
     </div>
-  </div>
+  </footer>
 
-
-  <!-- ===================== MOBILE (< md) ===================== -->
-  <div class="md:hidden flex flex-col min-h-screen">
-
-    <!-- 1. Hero -->
-    <header class="bg-[#111111] relative sidebar-grain px-7 pt-12 pb-10 text-center">
-      <div class="role-tag anim-item" id="m-tag">Security · Dev</div>
-      <h1 class="name-display text-[2.4rem] leading-tight text-white tracking-tight mb-2 anim-item" id="m-name">
-        Nipun Peiris
-      </h1>
-      <div class="w-6 h-px bg-orange-500 mx-auto mb-3 anim-item" id="m-rule"></div>
-      <p class="text-[0.72rem] font-medium text-gray-300 tracking-widest uppercase mb-3 anim-item" id="m-role">
-        Security Researcher &amp; Web Developer
-      </p>
-      <p class="text-[0.78rem] font-light text-gray-400 leading-6 mb-7 max-w-xs mx-auto anim-item" id="m-bio">
-        Building reliable, secure, and modern web experiences — from architecture to deployment.
-      </p>
-      <a href="#d-articles"
-        class="inline-flex items-center gap-2 bg-orange-500 rounded-full mr-2 px-4 py-1.5 font-semibold text-[0.78rem] text-orange-50 tracking-wide hover:bg-orange-50 hover:text-orange-500 transition-colors duration-200 anim-item"
-        id="m-blog">
-        Resume
-      </a>
-      <a href="#d-articles"
-        class="inline-flex items-center gap-2 bg-white rounded-full px-4 py-1.5 font-semibold text-[0.78rem] text-orange-500 tracking-wide hover:bg-orange-500 hover:text-orange-50 transition-colors duration-200 anim-item"
-        id="m-blog">
-        Read Blog
-        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-        </svg>
-      </a>
-    </header>
-
-    <!-- 2. Security Contributions -->
-    <section class="bg-white border-b border-gray-100 px-7 py-8 anim-item" id="m-contrib">
-      <p class="text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-orange-500 mb-4">Security Contributions
-      </p>
-      <div class="flex items-center gap-5 mb-3">
-        <span class="company-name text-xl font-semibold text-gray-500">HSBC</span>
-        <span class="text-gray-300">|</span>
-        <span class="company-name text-xl font-semibold text-gray-500">Unilever</span>
-        <span class="text-gray-300">|</span>
-        <span class="company-name text-xl font-semibold text-gray-500">Immutable</span>
-      </div>
-      <p class="text-[0.68rem] text-gray-500 font-light leading-5">
-        Hall of Fame listings with the name <span class="font-semibold text-gray-600">hcnpeiris</span> · Tap a
-        name to view.
-      </p>
-    </section>
-
-    <!-- 3. Contact form -->
-    <main class="bg-[#fafafa] flex-1 px-7 pt-9 pb-8">
-      <p class="text-[0.65rem] font-semibold tracking-[0.15em] uppercase text-orange-500 mb-2 anim-item" id="m-eyebrow">
-        Get in touch</p>
-      <h2 class="name-display text-[2rem] text-[#111111] tracking-tight leading-tight mb-1 anim-item" id="m-heading">
-        Contact Now</h2>
-      <p class="text-[0.8rem] font-light text-gray-500 mb-7 anim-item" id="m-sub">Let’s build something secure together.
-        Use the form below to reach out.</p>
-
-      <form action="https://formspree.io/f/xeerponl" method="POST">
-        <div class="grid grid-cols-2 gap-x-4 gap-y-4">
-          <div class="flex flex-col gap-1.5 anim-field">
-            <label for="first-name-m"
-              class="text-[0.68rem] font-semibold tracking-wide text-gray-500 uppercase">First</label>
-            <input id="first-name-m" type="text" name="first-name" autocomplete="given-name"
-              class="w-full rounded-xl bg-white border border-gray-200 px-3.5 py-2.5 text-[0.84rem] text-gray-900 placeholder:text-gray-400"
-              placeholder="John" />
-          </div>
-          <div class="flex flex-col gap-1.5 anim-field">
-            <label for="last-name-m"
-              class="text-[0.68rem] font-semibold tracking-wide text-gray-500 uppercase">Last</label>
-            <input id="last-name-m" type="text" name="last-name" autocomplete="family-name"
-              class="w-full rounded-xl bg-white border border-gray-200 px-3.5 py-2.5 text-[0.84rem] text-gray-900 placeholder:text-gray-400"
-              placeholder="Doe" />
-          </div>
-          <div class="flex flex-col gap-1.5 anim-field">
-            <label for="company-m"
-              class="text-[0.68rem] font-semibold tracking-wide text-gray-500 uppercase">Company</label>
-            <input id="company-m" type="text" name="company" autocomplete="organization"
-              class="w-full rounded-xl bg-white border border-gray-200 px-3.5 py-2.5 text-[0.84rem] text-gray-900 placeholder:text-gray-400"
-              placeholder="Acme" />
-          </div>
-          <div class="flex flex-col gap-1.5 anim-field">
-            <label for="email-m"
-              class="text-[0.68rem] font-semibold tracking-wide text-gray-500 uppercase">Email</label>
-            <input id="email-m" type="email" name="email" autocomplete="email"
-              class="w-full rounded-xl bg-white border border-gray-200 px-3.5 py-2.5 text-[0.84rem] text-gray-900 placeholder:text-gray-400"
-              placeholder="you@…" />
-          </div>
-          <div class="col-span-2 flex flex-col gap-1.5 anim-field">
-            <label for="message-m"
-              class="text-[0.68rem] font-semibold tracking-wide text-gray-500 uppercase">Message</label>
-            <textarea id="message-m" name="message" rows="4"
-              class="w-full rounded-xl bg-white border border-gray-200 px-3.5 py-2.5 text-[0.84rem] text-gray-900 placeholder:text-gray-400 resize-none"
-              placeholder="Tell me about your project…"></textarea>
-          </div>
-        </div>
-        <div class="mt-6 anim-field">
-          <button type="submit"
-            class="btn-submit inline-flex items-center gap-2.5 bg-[#111111] text-orange-400 text-[0.82rem] font-semibold tracking-wide rounded-full px-6 py-2.5 hover:bg-[#2a2a2a]">
-            Send Message
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-              stroke="currentColor" class="w-4 h-4">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-            </svg>
-          </button>
-        </div>
-      </form>
-    </main>
-
-    <!-- 3.5. Articles preview -->
-    <section class="bg-[#fafafa] border-t border-gray-100 px-7 py-9 anim-item" id="m-articles">
-      <p class="text-[0.65rem] font-semibold tracking-[0.15em] uppercase text-orange-500 mb-2">Writing</p>
-      <h2 class="name-display text-[2rem] text-[#111111] tracking-tight leading-tight mb-1">Latest articles</h2>
-      <p class="text-[0.8rem] font-light text-gray-500 mb-7">Notes on security research, web architecture, and things
-        I learn while building.</p>
-
-      <div class="grid grid-cols-1 gap-5">
-        <article data-article-id="angular-open-redirect"
-          class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-            <img src="/img/angular-open-redirect.png" alt="Article preview" class="w-full h-full object-cover block" />
-          </div>
-          <div class="p-5 pb-6 flex flex-col flex-1">
-            <div
-              class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-              <span>May 28, 2026</span>
-              <span class="text-gray-300">&middot;</span>
-              <span>4 min read</span>
-            </div>
-            <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-              Angular SSR Open Redirect (CVE-2026-27738 and CVE-2026-33397)
-            </h3>
-            <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-              How X-Forwarded-Prefix and protocol-relative URLs enable CVE-2026-27738 and CVE-2026-33397 bugs.
-            </p>
-            <a href="/articles/angular-open-redirect.html"
-              class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-              Read article
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-          </div>
-        </article>
-        <article data-article-id="cache-busting"
-          class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-            <img src="/img/cache-busting.png" alt="Article preview" class="w-full h-full object-cover block" />
-          </div>
-          <div class="p-5 pb-6 flex flex-col flex-1">
-            <div
-              class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-              <span>July 23, 2026</span>
-              <span class="text-gray-300">&middot;</span>
-              <span>3 min read</span>
-            </div>
-            <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-              Using Cache Deception Techniques to Discover Cache Poisoning Vectors
-            </h3>
-            <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-              Using URL encoding variations and parser differentials as a cache-busting technique to hunt poisoning
-              bugs.
-            </p>
-            <a href="/articles/cache-busting.html"
-              class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-              Read article
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-          </div>
-        </article>
-
-        <article data-article-id="angular-ssrf"
-          class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-            <img src="/img/angular-ssrf.png" alt="Article preview" class="w-full h-full object-cover block" />
-          </div>
-          <div class="p-5 pb-6 flex flex-col flex-1">
-            <div
-              class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-              <span>July 23, 2026</span>
-              <span class="text-gray-300">&middot;</span>
-              <span>4 min read</span>
-            </div>
-            <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-              Angular SSR SSRF Explained (CVE-2025-62427 and CVE-2026-27739)
-            </h3>
-            <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-              Explains two Angular SSR SSRF CVEs (2025-62427, 2026-27739): how malformed Host/URL inputs let attackers
-              hijack the request origin.
-            </p>
-            <a href="/articles/angular-ssrf.html"
-              class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-              Read article
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-          </div>
-        </article>
-        <article data-article-id="home-lab"
-          class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-            <img src="/img/home-lab.png" alt="Article preview" class="w-full h-full object-cover block" />
-          </div>
-          <div class="p-5 pb-6 flex flex-col flex-1">
-            <div
-              class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-              <span>June 26, 2026</span>
-              <span class="text-gray-300">&middot;</span>
-              <span>4 min read</span>
-            </div>
-            <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-              Practical Homelab for Web Security Research
-            </h3>
-            <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-              Build a Raspberry Pi homelab to safely recreate web app stacks, test vulnerabilities, and hunt bugs.
-            </p>
-            <a href="/articles/home-lab.html"
-              class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-              Read article
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-          </div>
-        </article>
-        <article data-article-id="lovable-pentest"
-          class="article-card bg-white border border-gray-100 rounded-2xl overflow-hidden flex flex-col">
-          <div class="aspect-[16/10] bg-gray-200 overflow-hidden">
-            <img src="/img/lovable-pentest.png" alt="Article preview" class="w-full h-full object-cover block" />
-          </div>
-          <div class="p-5 pb-6 flex flex-col flex-1">
-            <div
-              class="flex items-center gap-2 text-[0.68rem] font-semibold tracking-wide uppercase text-gray-400 mb-3">
-              <span>April 13, 2026</span>
-              <span class="text-gray-300">&middot;</span>
-              <span>4 min read</span>
-            </div>
-            <h3 class="name-display font-bold text-[1.05rem] text-[#111111] mb-2 leading-snug">
-              From BOLA to Account Takeover via XSS Using the javascript: Pseudo-Protocol
-            </h3>
-            <p class="text-[0.8rem] font-light text-gray-500 leading-relaxed mb-4 flex-1">
-              BOLA plus javascript: URI injection let attackers steal JWTs and hijack any user or admin account.
-            </p>
-            <a href="/articles/lovable-pentest.html"
-              class="text-[0.78rem] font-semibold text-orange-500 inline-flex items-center gap-1.5 hover:text-orange-600">
-              Read article
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-          </div>
-        </article>
-        <!-- DESKTOP_ARTICLES_PLACEHOLDER -->
-      </div>
-    </section>
-
-    <!-- 4. Footer -->
-    <footer class="bg-[#111111] px-7 py-7 text-center anim-item" id="m-footer">
-      <div class="flex justify-center gap-6 mb-4">
-        <a href="https://x.com/hcnpeiris" target="_blank" class="social-icon text-gray-400 hover:text-sky-400">
-          <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9.09 9.09 0 0 1-2.88 1.1A4.52 4.52 0 0 0 16.11 0a4.52 4.52 0 0 0-4.51 4.51c0 .35.04.7.11 1.03A12.86 12.86 0 0 1 1.64.9a4.48 4.48 0 0 0-.61 2.27 4.52 4.52 0 0 0 2.01 3.76A4.48 4.48 0 0 1 .88 6v.05A4.52 4.52 0 0 0 4.5 10.5a4.56 4.56 0 0 1-2.04.08 4.52 4.52 0 0 0 4.22 3.14A9.06 9.06 0 0 1 0 19.54a12.79 12.79 0 0 0 6.92 2.03c8.3 0 12.84-6.87 12.84-12.83 0-.2 0-.39-.01-.58A9.22 9.22 0 0 0 23 3z" />
-          </svg>
-        </a>
-        <a href="https://github.com/hcnpeiris" target="_blank" class="social-icon text-gray-400 hover:text-white">
-          <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-            <path fill-rule="evenodd"
-              d="M12 .297a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.17c-3.34.73-4.04-1.61-4.04-1.61a3.18 3.18 0 0 0-1.34-1.76c-1.09-.74.08-.73.08-.73a2.52 2.52 0 0 1 1.84 1.24 2.55 2.55 0 0 0 3.49 1 2.54 2.54 0 0 1 .76-1.6c-2.67-.3-5.48-1.33-5.48-5.93a4.66 4.66 0 0 1 1.24-3.23 4.35 4.35 0 0 1 .12-3.18s1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23a4.35 4.35 0 0 1 .12 3.18 4.66 4.66 0 0 1 1.24 3.23c0 4.61-2.82 5.63-5.5 5.92a2.85 2.85 0 0 1 .82 2.2v3.27c0 .32.22.7.83.58A12 12 0 0 0 12 .297z"
-              clip-rule="evenodd" />
-          </svg>
-        </a>
-        <a href="mailto:hcnpeiris@gmail.com" class="social-icon text-gray-400 hover:text-orange-400">
-          <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 2v.01L12 11 4 6.01V6h16ZM4 18V8l8 5 8-5v10H4Z" />
-          </svg>
-        </a>
-      </div>
-      <p class="text-[0.68rem] text-gray-400">© 2026 HCN Peiris</p>
-    </footer>
-
-  </div>
-
-  <script>
-    const isMobile = window.innerWidth < 768;
-    const ease = "power3.out";
-    const dur = 0.7;
-
-    if (!isMobile) {
-      // ── DESKTOP: sidebar items cascade down, then content slides in from right ──
-      const tl = gsap.timeline({ defaults: { ease, duration: dur } });
-
-      // Sidebar — stagger from top to bottom
-      tl.fromTo(['#d-tag', '#d-name', '#d-role', '#d-rule', '#d-bio', '#d-blog'],
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, stagger: 0.1 }
-      );
-
-      // Footer fades in last on sidebar
-      tl.fromTo('#d-footer',
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0 },
-        '-=0.2'
-      );
-
-      // Eyebrow + heading + subheading on content side
-      tl.fromTo(['#d-eyebrow', '#d-heading', '#d-subheading'],
-        { opacity: 0, x: 24 },
-        { opacity: 1, x: 0, stagger: 0.09 },
-        '-=0.45'
-      );
-
-      // Form fields cascade in with slight delay
-      tl.fromTo('.anim-field',
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, stagger: 0.07 },
-        '-=0.3'
-      );
-
-      // Contributions strip slides up from bottom
-      tl.fromTo('#d-contrib',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6 },
-        '-=0.2'
-      );
-
-      // Articles section slides up after contributions
-      tl.fromTo('#d-articles',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6 },
-        '-=0.2'
-      );
-
-    } else {
-      // ── MOBILE: everything fades up section by section ──
-      const tl = gsap.timeline({ defaults: { ease, duration: 0.6 } });
-
-      // Hero items
-      tl.fromTo(['#m-tag', '#m-name', '#m-rule', '#m-role', '#m-bio', '#m-blog'],
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, stagger: 0.09 }
-      );
-
-      // Security section
-      tl.fromTo('#m-contrib',
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0 },
-        '-=0.1'
-      );
-
-      // Contact heading
-      tl.fromTo(['#m-eyebrow', '#m-heading', '#m-sub'],
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, stagger: 0.08 },
-        '-=0.1'
-      );
-
-      // Form fields
-      tl.fromTo('.anim-field',
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, stagger: 0.07 },
-        '-=0.1'
-      );
-
-      // Articles section
-      tl.fromTo('#m-articles',
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0 },
-        '-=0.1'
-      );
-
-      // Footer
-      tl.fromTo('#m-footer',
-        { opacity: 0 },
-        { opacity: 1, duration: 0.4 },
-        '-=0.2'
-      );
-    }
-  </script>
-
+  <script src="/assets/js/site.js?v=21" defer></script>
 </body>
 
 </html>
